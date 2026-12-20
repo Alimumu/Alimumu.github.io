@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>牧江川 · 守护者三号 | 数字人文个人主页与使用说明书</title>
+  <meta name="description" content="牧江川的个人对外主页与使用说明书（模拟车载系统版）。INTJ，中文系出身的 IT 工程师，数字人文在读博士。愿识乾坤大，也怜草木青。" />
+  <meta property="og:title" content="牧江川 · 守护者三号" />
+  <meta property="og:description" content="追求人文性和数字化的融合与和谐。数字人文个人主页与协作说明书 v2.94。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23A63D2F'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23F5F1E8' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23F5F1E8'%3E%E7%89%A7%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mjc-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳转到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="seal-mark" aria-hidden="true">牧</span>
+        <span class="brand-text">
+          <strong>牧江川</strong>
+          <small>GUARDIAN-III · v2.94</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#identity">演进与轨迹</a>
+        <a href="#system">知识图谱</a>
+        <a href="#manual">使用说明书</a>
+        <a href="#connect">连接</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-coord mono" aria-hidden="true">31.23°N 121.47°E</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换纸感浅色 / 星图暗色">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero with interactive star-chart / network canvas -->
+    <section id="top" class="hero">
+      <canvas id="constellation-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="archive-kicker">
+            <span class="archive-tag mono">FOLIO 00</span>
+            <span class="archive-sep"></span>
+            <span class="mono">OS: INTJ · I Navigate Thoughtful Journey</span>
+          </div>
+
+          <div class="title-lockup">
+            <h1 class="hero-title">牧江川</h1>
+            <span class="vertical-poem" aria-hidden="true">愿识乾坤大<br>也怜草木青</span>
+          </div>
+
+          <p class="hero-sub">
+            <span class="sub-badge">守护者三号</span>
+            <span>是游弋在孤独星球的科考船，也是流浪在浩瀚宇宙的飞行器。</span>
+          </p>
+
+          <p class="hero-lead">
+            非典型文科生，人类观察员，生活探险家。从中文系毕业的 IT 工程师，走向数字人文在读博士——以代码整理文献，以人文注视技术，探索<strong>人文性与数字化的融合与和谐</strong>。
+          </p>
+
+          <div class="hero-metrics" aria-label="核心参数">
+            <div class="metric-cell">
+              <span class="metric-label mono">INIT</span>
+              <strong class="mono">1993</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label mono">VERSION</span>
+              <strong class="mono">2.94</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label mono">BASE</span>
+              <strong>上海 / 南京</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label mono">SLA</span>
+              <strong class="mono">2h · 24h</strong>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#manual" class="btn btn-primary">翻阅使用说明书</a>
+            <a href="#identity" class="btn btn-secondary">查看时空轨迹</a>
+            <a href="#connect" class="btn btn-ghost">找到我 →</a>
+          </div>
+        </div>
+
+        <!-- Digital Humanities Interactive Radar Card -->
+        <aside class="instrument-card reveal" aria-label="人文与数字特征图谱">
+          <div class="instrument-head">
+            <div>
+              <span class="mono-label">FIG. 01 // DIGITAL HUMANITIES PROFILE</span>
+              <p class="instrument-title">人文 × 数字特征图谱</p>
+            </div>
+            <span class="mono-badge">交互预览</span>
+          </div>
+
+          <div class="radar-wrap">
+            <svg id="radar-svg" class="radar-svg" viewBox="0 0 360 320" role="img" aria-label="牧江川人文与数字六维特征雷达图"></svg>
+          </div>
+
+          <div id="radar-detail" class="radar-detail" aria-live="polite">
+            <strong id="radar-detail-title">悬停或点击图谱节点</strong>
+            <span id="radar-detail-desc">查看对应来自《个人使用说明书》的能力线索与设定依据。</span>
+          </div>
+
+          <div class="relax-bar">
+            <div class="relax-meta">
+              <span>松弛感初始设置值</span>
+              <span class="mono">50%</span>
+            </div>
+            <div class="relax-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="松弛感初始设置值 50%">
+              <span class="relax-fill"></span>
+              <span class="relax-marker" aria-hidden="true"></span>
+            </div>
+            <p class="relax-note">没有笑或看起来比较严肃时，并非不满意，只是在安静地观察与思考。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 01: Identity Timeline + Spatial Humanities Map -->
+    <section id="identity" class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="head-eyebrow">
+            <span class="section-num mono">01</span>
+            <span class="section-kicker mono">BIOGRAPHY &amp; SPATIAL HUMANITIES</span>
+          </div>
+          <h2 class="section-title">身份演进与时空轨迹</h2>
+          <p class="section-desc">从文本的细读到数据的建模，时间轴记录角色迁徙，空间图勾勒行走脉络。</p>
+        </div>
+
+        <div class="bio-layout">
+          <!-- Left: Editorial Timeline -->
+          <div class="timeline-col reveal">
+            <article class="timeline-item">
+              <div class="tl-marker"><span class="mono">01</span></div>
+              <div class="tl-content">
+                <div class="tl-meta">
+                  <span class="mono tl-phase">PAST · 过去</span>
+                  <span class="tl-tag">工程实践</span>
+                </div>
+                <h3>中文系毕业的 IT 工程师</h3>
+                <p>参与并管理过大数据文本分析、银行金融风控引擎等项目，建立起系统架构思维与结构化项目管理方法。</p>
+              </div>
+            </article>
+
+            <article class="timeline-item is-present">
+              <div class="tl-marker"><span class="mono">02</span></div>
+              <div class="tl-content">
+                <div class="tl-meta">
+                  <span class="mono tl-phase">PRESENT · 现在</span>
+                  <span class="tl-tag tl-tag-active">当前坐标</span>
+                </div>
+                <h3>数字人文在读博士</h3>
+                <p>专注学习和应用数字人文思维与技术，在文学、历史语料与计算方法之间寻找新的观察视角与研究范式。</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="tl-marker"><span class="mono">03</span></div>
+              <div class="tl-content">
+                <div class="tl-meta">
+                  <span class="mono tl-phase">FUTURE · 以后</span>
+                  <span class="tl-tag">长期愿景</span>
+                </div>
+                <h3>文理兼修的研究人员</h3>
+                <p>期望做出一些真正有趣、兼具人文关怀与技术深度的数字人文项目。</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="tl-marker"><span class="mono">04</span></div>
+              <div class="tl-content">
+                <div class="tl-meta">
+                  <span class="mono tl-phase">OFF-DUTY · 业余</span>
+                  <span class="tl-tag">不务正业青年委员会</span>
+                </div>
+                <h3>桌游与跑步爱好者</h3>
+                <p>在规则与人性的推演中保持好奇，在长跑的呼吸节奏里清空缓存、观察生活。</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Interactive Spatial Route SVG Map -->
+          <div class="map-card reveal">
+            <div class="instrument-head">
+              <div>
+                <span class="mono-label">FIG. 02 // GEOGRAPHIC TRAJECTORY</span>
+                <p class="instrument-title">行走经纬图 · 江南与岭南</p>
+              </div>
+              <span class="mono-badge">点击站点</span>
+            </div>
+
+            <div class="route-svg-wrap">
+              <svg id="route-svg" class="route-svg" viewBox="0 0 420 340" role="img" aria-label="牧江川从安庆、皖南、岭南、江南到上海的时空轨迹示意图">
+                <!-- Background grid & topographic arcs -->
+                <defs>
+                  <pattern id="map-grid" width="42" height="42" patternUnits="userSpaceOnUse">
+                    <path d="M 42 0 L 0 0 0 42" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="420" height="340" fill="url(#map-grid)" class="map-grid-rect"/>
+
+                <!-- Stylized contour rings for spatial feel -->
+                <g class="map-contours" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
+                  <ellipse cx="322" cy="126" rx="74" ry="56"/>
+                  <ellipse cx="322" cy="126" rx="112" ry="86" stroke-dasharray="4 6"/>
+                  <ellipse cx="145" cy="260" rx="88" ry="48"/>
+                  <ellipse cx="182" cy="138" rx="92" ry="62" stroke-dasharray="2 5"/>
+                </g>
+
+                <!-- Stylized Yangtze River curve -->
+                <path d="M 28 190 C 90 172, 130 144, 185 138 C 235 132, 260 108, 305 112 C 330 114, 345 119, 385 118"
+                      fill="none" class="map-river" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="40" y="182" class="map-water-label">长江流域</text>
+
+                <!-- Graticule labels -->
+                <text x="12" y="20" class="map-coord-label">33°N</text>
+                <text x="12" y="150" class="map-coord-label">30°N</text>
+                <text x="12" y="295" class="map-coord-label">23°N</text>
+                <text x="115" y="330" class="map-coord-label">114°E</text>
+                <text x="220" y="330" class="map-coord-label">118°E</text>
+                <text x="325" y="330" class="map-coord-label">121°E</text>
+
+                <!-- Voyage path -->
+                <path id="voyage-path"
+                      d="M 146 150 Q 176 178, 212 174 Q 204 242, 160 264 Q 248 250, 276 154 Q 308 134, 336 126"
+                      fill="none" class="map-route-line" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+                <!-- Network Home link to Nanjing -->
+                <path d="M 244 106 Q 290 108, 336 126" fill="none" class="map-net-line" stroke-width="1.2" stroke-dasharray="2 4"/>
+
+                <!-- Station Nodes -->
+                <g class="map-node" data-stop="anqing" tabindex="0" role="button" aria-label="安庆：长大">
+                  <circle cx="146" cy="150" r="14" class="node-halo"/>
+                  <circle cx="146" cy="150" r="5.5" class="node-dot"/>
+                  <text x="122" y="132" class="node-label">安庆</text>
+                </g>
+
+                <g class="map-node" data-stop="wannan" tabindex="0" role="button" aria-label="皖南：求学">
+                  <circle cx="212" cy="174" r="14" class="node-halo"/>
+                  <circle cx="212" cy="174" r="5.5" class="node-dot"/>
+                  <text x="224" y="182" class="node-label">皖南</text>
+                </g>
+
+                <g class="map-node" data-stop="lingnan" tabindex="0" role="button" aria-label="岭南：壮游">
+                  <circle cx="160" cy="264" r="14" class="node-halo"/>
+                  <circle cx="160" cy="264" r="5.5" class="node-dot"/>
+                  <text x="160" y="290" text-anchor="middle" class="node-label">岭南</text>
+                </g>
+
+                <g class="map-node" data-stop="jiangnan" tabindex="0" role="button" aria-label="江南：活跃">
+                  <circle cx="276" cy="154" r="14" class="node-halo"/>
+                  <circle cx="276" cy="154" r="5.5" class="node-dot"/>
+                  <text x="288" y="164" class="node-label">江南</text>
+                </g>
+
+                <g class="map-node is-active" data-stop="shanghai" tabindex="0" role="button" aria-label="上海：现常驻">
+                  <circle cx="336" cy="126" r="18" class="node-halo node-halo-pulse"/>
+                  <circle cx="336" cy="126" r="7" class="node-dot node-dot-home"/>
+                  <text x="348" y="116" class="node-label node-label-home">上海 ★</text>
+                </g>
+
+                <g class="map-node map-node-sub" data-stop="nanjing" tabindex="0" role="button" aria-label="南京：网络归属地">
+                  <circle cx="244" cy="106" r="11" class="node-halo"/>
+                  <circle cx="244" cy="106" r="4" class="node-dot node-dot-net"/>
+                  <text x="244" y="88" text-anchor="middle" class="node-label node-label-sub">南京（IP）</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="route-caption" class="route-caption" aria-live="polite">
+              <div class="route-caption-head">
+                <strong id="route-stop-name">上海 · 现常驻</strong>
+                <span id="route-stop-badge" class="mono-badge">SERVICE ZONE</span>
+              </div>
+              <p id="route-stop-desc">当前常驻坐标，主要服务区覆盖长三角。数字人文在读博士阶段，持续在这里观察与思考。</p>
+            </div>
+
+            <div class="route-pills" role="group" aria-label="快速切换轨迹站点">
+              <button type="button" class="route-pill" data-stop="anqing">安庆</button>
+              <button type="button" class="route-pill" data-stop="wannan">皖南</button>
+              <button type="button" class="route-pill" data-stop="lingnan">岭南</button>
+              <button type="button" class="route-pill" data-stop="jiangnan">江南</button>
+              <button type="button" class="route-pill is-active" data-stop="shanghai">上海</button>
+              <button type="button" class="route-pill" data-stop="nanjing">南京</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Knowledge Architecture (Digital Humanities Graph) -->
+    <section id="system" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="head-eyebrow">
+            <span class="section-num mono">02</span>
+            <span class="section-kicker mono">KNOWLEDGE PIPELINE &amp; LANGUAGE</span>
+          </div>
+          <h2 class="section-title">知识架构与语言程序</h2>
+          <p class="section-desc">从训练语料到核心运行程序，再到多语言接口——点击或悬停节点可追踪依赖连线。</p>
+        </div>
+
+        <!-- Interactive Flow Graph -->
+        <div class="graph-card reveal">
+          <div class="instrument-head">
+            <div>
+              <span class="mono-label">FIG. 03 // SYSTEM ARCHITECTURE</span>
+              <p class="instrument-title">训练集 → 主要程序 → 输入/输出流向</p>
+            </div>
+            <span class="mono-badge">悬停高亮链路</span>
+          </div>
+
+          <div class="kg-wrapper">
+            <svg id="kg-svg" class="kg-svg" viewBox="0 0 880 280" role="img" aria-label="关键训练集与主要程序的关联图谱"></svg>
+          </div>
+        </div>
+
+        <!-- Language Proficiency Visual Cards -->
+        <div class="lang-grid reveal">
+          <article class="lang-card">
+            <div class="lang-top">
+              <strong>普通话</strong>
+              <span class="mono lang-level">主要 · 二级甲等</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="--p: 92%"></div></div>
+            <small>口头表达与学术交流主通道</small>
+          </article>
+
+          <article class="lang-card">
+            <div class="lang-top">
+              <strong>简体中文</strong>
+              <span class="mono lang-level">主要 · 熟练</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="--p: 96%"></div></div>
+            <small>日常写作、文档沟通与批判性阅读</small>
+          </article>
+
+          <article class="lang-card">
+            <div class="lang-top">
+              <strong>繁体中文</strong>
+              <span class="mono lang-level">次要 · 熟悉</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill-bronze" style="--p: 76%"></div></div>
+            <small>古籍文献、人文史料与跨语境阅读</small>
+          </article>
+
+          <article class="lang-card">
+            <div class="lang-top">
+              <strong>英语 / 英文</strong>
+              <span class="mono lang-level">次要 · CET-6</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill-bronze" style="--p: 68%"></div></div>
+            <small>技术文档与国际数字人文论文检索</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: User Manual with Visual Weekly Rhythm & Protocol Flow -->
+    <section id="manual" class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="head-eyebrow">
+            <span class="section-num mono">03</span>
+            <span class="section-kicker mono">OPERATING MANUAL &amp; SLA</span>
+          </div>
+          <h2 class="section-title">个人使用说明书</h2>
+          <p class="section-desc">像查阅 API 文档一样快速了解我的沟通协议、作息节律、环境偏好与维护指南。</p>
+        </div>
+
+        <!-- Visual SLA & Weekly Rhythm Row -->
+        <div class="manual-overview reveal">
+          <div class="protocol-card">
+            <div class="instrument-head">
+              <span class="mono-label">FIG. 04 // ESCALATION PROTOCOL</span>
+              <span class="mono-badge">3 回合规则</span>
+            </div>
+            <div class="flow-diagram" aria-label="沟通升级流程">
+              <div class="flow-step">
+                <span class="mono">01</span>
+                <strong>先线上文字</strong>
+                <small>文档优先 · 异步</small>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-step flow-step-accent">
+                <span class="mono">02</span>
+                <strong>3 回合判断</strong>
+                <small>是否达成结论</small>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-step">
+                <span class="mono">03</span>
+                <strong>语音 / 电话</strong>
+                <small>紧急未果时升级</small>
+              </div>
+            </div>
+            <div class="sla-pills">
+              <span><strong>一般事项：</strong>2h 内响应</span>
+              <span><strong>重要事项：</strong>24h 内响应</span>
+              <span><strong>视频会议：</strong>不必开摄像头</span>
+            </div>
+          </div>
+
+          <div class="rhythm-card">
+            <div class="instrument-head">
+              <span class="mono-label">FIG. 05 // WEEKLY RHYTHM</span>
+              <span class="mono-badge">8:00 起 · 校内午餐</span>
+            </div>
+            <div class="week-strip" role="list" aria-label="一周有课时间示意">
+              <div class="day-cell is-busy" role="listitem"><strong>一</strong><span>有课</span></div>
+              <div class="day-cell is-open" role="listitem"><strong>二</strong><span>可约</span></div>
+              <div class="day-cell is-busy" role="listitem"><strong>三</strong><span>有课</span></div>
+              <div class="day-cell is-open" role="listitem"><strong>四</strong><span>可约</span></div>
+              <div class="day-cell is-busy" role="listitem"><strong>五</strong><span>有课</span></div>
+              <div class="day-cell is-rest" role="listitem"><strong>六</strong><span>自由</span></div>
+              <div class="day-cell is-rest" role="listitem"><strong>日</strong><span>自由</span></div>
+            </div>
+            <p class="rhythm-note">建议提前预约会议并附预读文档；一般周一、周三、周五有课，避免临时约会。</p>
+          </div>
+        </div>
+
+        <!-- Tabbed Details -->
+        <div class="manual-shell reveal">
+          <div class="tablist" role="tablist" aria-label="使用说明书分类">
+            <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-protocol" id="tab-protocol" type="button">交互指南</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-env" id="tab-env" type="button">环境与话题</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-users" id="tab-users" type="button">用户管理</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-maint" id="tab-maint" type="button">保养与维护</button>
+          </div>
+
+          <div class="tab-panels">
+            <div class="tab-panel is-active" id="panel-protocol" role="tabpanel" aria-labelledby="tab-protocol">
+              <div class="manual-grid">
+                <div class="manual-block">
+                  <h3>交互方式与风格</h3>
+                  <ul>
+                    <li><strong>强文字，弱语音；先线上，后线下。</strong></li>
+                    <li>崇尚非暴力沟通，偏好异步沟通和积极回应，尽量做到及时响应。</li>
+                    <li>减少不必要的同步沟通，一般问题喜欢用文字或文档交流。</li>
+                    <li>紧急问题若 3 个回合文字沟通无明确结论，建议直接语音或电话。</li>
+                  </ul>
+                </div>
+
+                <div class="manual-block">
+                  <h3>会议风格与乐于贡献</h3>
+                  <ul>
+                    <li>尽量提前预约会议，避免临时约会；开会前最好准备一份预读文档。</li>
+                    <li>开视频会议时，不必打开摄像头。</li>
+                    <li>其他乐于贡献的事情：希望与更多人交流新想法，也喜欢参与公益活动。</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="callout-warn">
+                <strong>避免高频请求（以免延迟或报错）：</strong>
+                <span>集中思考时突然打断 · 非常需要独处时打扰 · 明确拒绝后仍连续发起请求</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-env" role="tabpanel" aria-labelledby="tab-env" hidden>
+              <div class="manual-grid">
+                <div class="manual-block">
+                  <h3>工作环境偏好</h3>
+                  <ul>
+                    <li>人少安静的开放工作环境，下雨天喜欢去麦当劳。</li>
+                    <li>比较怕热，希望室内的空调够大。</li>
+                    <li>喜欢整齐的工作环境，每天都会整理办公桌面。</li>
+                    <li>一个会议最好不多于 <strong>15 人</strong>，否则会感觉有些不自在。</li>
+                  </ul>
+                </div>
+
+                <div class="manual-block">
+                  <h3>话题雷达</h3>
+                  <div class="topic-group">
+                    <span class="topic-label">我喜欢的话题</span>
+                    <div class="topic-chips">
+                      <span class="chip">数字人文</span>
+                      <span class="chip">商业案例分析</span>
+                      <span class="chip">技术 vs 人文</span>
+                    </div>
+                  </div>
+                  <div class="topic-group">
+                    <span class="topic-label">不太熟悉 · 但愿意多了解学习</span>
+                    <div class="topic-chips">
+                      <span class="chip chip-muted">生物医疗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+              <div class="manual-grid">
+                <div class="manual-block list-allow">
+                  <h3><span class="dot-allow"></span>白名单用户</h3>
+                  <ul>
+                    <li>思想透明，心态开放的用户。</li>
+                    <li>言行一致，说到做到的用户。</li>
+                  </ul>
+                </div>
+
+                <div class="manual-block list-deny">
+                  <h3><span class="dot-deny"></span>黑名单用户</h3>
+                  <ul>
+                    <li>经常言而无信的用户。</li>
+                    <li>喜欢固守偏见的用户。</li>
+                    <li>只利己不利人的用户。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-maint" role="tabpanel" aria-labelledby="tab-maint" hidden>
+              <div class="manual-grid">
+                <div class="manual-block">
+                  <h3>日常保养与约见</h3>
+                  <ul>
+                    <li>欢迎约我喝茶或 1V1 交换看法；如方便，可提前告知时间及场所。</li>
+                    <li>需要我支撑实现的，建议<strong>打直球</strong>：明确告知需求 / 目标 / 结论，以及希望我采取的行动。</li>
+                  </ul>
+                </div>
+
+                <div class="manual-block">
+                  <h3>松弛感参数说明</h3>
+                  <p class="panel-note">
+                    我的松弛感初始设置值是 <strong>50%</strong>。当我没有笑或者看起来比较严肃的时候，并非代表我不满意，我只是在安静地观察和思考。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Connect -->
+    <section id="connect" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="head-eyebrow">
+            <span class="section-num mono">04</span>
+            <span class="section-kicker mono">TRANSMISSION &amp; CONTACT</span>
+          </div>
+          <h2 class="section-title">哪里可以找到我</h2>
+          <p class="section-desc">你可以通过我的文章、说明书与分享，进一步缩减你我的距离，再认识我。</p>
+        </div>
+
+        <div class="connect-grid">
+          <article class="qr-card reveal">
+            <div class="qr-frame qr-frame-dark">
+              <img src="assets/qrcode-gzh.png" alt="微信公众号守护者三号二维码" loading="lazy" width="260" height="311" />
+            </div>
+            <div class="qr-meta">
+              <span class="mono-label">PUBLIC ACCOUNT // 科考船日志</span>
+              <h3>公众号：守护者三号</h3>
+              <p>是游弋在孤独星球的科考船，也是流浪在浩瀚宇宙的飞行器。</p>
+              <button class="btn-inline" type="button" data-copy="守护者三号">复制公众号名</button>
+            </div>
+          </article>
+
+          <article class="qr-card reveal">
+            <div class="qr-frame">
+              <img src="assets/qrcode-wechat.jpg" alt="牧江川个人微信二维码" loading="lazy" width="260" height="377" />
+            </div>
+            <div class="qr-meta">
+              <span class="mono-label">DIRECT CHANNEL // WECHAT</span>
+              <h3>微信：牧江川</h3>
+              <p>添加好友时请备注 <strong>「说明书」</strong>，让彼此的第一句问候更有上下文。</p>
+              <button class="btn-inline" type="button" data-copy="说明书">复制备注「说明书」</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">
+        <span class="seal-mini" aria-hidden="true">川</span>
+        <div>
+          <strong>关于「牧江川」</strong>
+          <p>微信名。最早是觉得导演赖声川的名字很好听，声调是仄平平，于是仿照造了一个。</p>
+        </div>
+      </div>
+      <div class="footer-meta mono">
+        <span>GUARDIAN-III · v2.94</span>
+        <span class="sep">/</span>
+        <a href="#top">TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
