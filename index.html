@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>牧江川 · 守护者三号 | 数字人文个人主页与使用说明书</title>
+  <title>牧江川 · 守护者三号 | 数字人文个人主页与阿斯拉达控制台</title>
   <meta name="description" content="牧江川的个人对外主页与使用说明书（模拟车载系统版）。INTJ，中文系出身的 IT 工程师，数字人文在读博士。愿识乾坤大，也怜草木青。" />
-  <meta property="og:title" content="牧江川 · 守护者三号" />
-  <meta property="og:description" content="追求人文性和数字化的融合与和谐。数字人文个人主页与协作说明书 v2.94。" />
+  <meta property="og:title" content="牧江川 · 守护者三号 | v2.94" />
+  <meta property="og:description" content="追求人文性和数字化的融合与和谐。交互式数字人文个人主页、空间经纬图、知识图谱与协作控制台。" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23A63D2F'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23F5F1E8' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23F5F1E8'%3E%E7%89%A7%3C/text%3E%3C/svg%3E" />
   <script>
@@ -23,28 +23,34 @@
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">跳转到正文</a>
 
+  <!-- Sticky Glass Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="返回顶部">
         <span class="seal-mark" aria-hidden="true">牧</span>
         <span class="brand-text">
           <strong>牧江川</strong>
-          <small>GUARDIAN-III · v2.94</small>
+          <small>GUARDIAN-III · <span id="sys-status-text">ONLINE</span></small>
         </span>
       </a>
 
       <nav class="site-nav" aria-label="主导航">
-        <a href="#identity">演进与轨迹</a>
-        <a href="#system">知识图谱</a>
-        <a href="#manual">使用说明书</a>
+        <a href="#identity">经纬</a>
+        <a href="#system">图谱</a>
+        <a href="#terminal">终端</a>
+        <a href="#manual">说明书</a>
         <a href="#connect">连接</a>
       </nav>
 
       <div class="header-actions">
-        <span class="header-coord mono" aria-hidden="true">31.23°N 121.47°E</span>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换纸感浅色 / 星图暗色">
+        <span class="header-clock mono" id="live-clock" title="上海标准时间 CST">--:--:-- CST</span>
+        <button id="cmd-open-btn" class="cmd-trigger mono" type="button" aria-label="打开指令面板" title="打开指令面板 (⌘K / Ctrl+K)">
+          <span>⌘K</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换宣纸浅色 / 星舰暗色">
           <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -58,20 +64,32 @@
   </header>
 
   <main id="main">
-    <!-- Hero with interactive star-chart / network canvas -->
+    <!-- Hero: Celestial Astrolabe Canvas + 3D Tilt Radar Instrument -->
     <section id="top" class="hero">
       <canvas id="constellation-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="archive-kicker">
-            <span class="archive-tag mono">FOLIO 00</span>
+            <span class="archive-tag mono">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              FOLIO 00
+            </span>
             <span class="archive-sep"></span>
             <span class="mono">OS: INTJ · I Navigate Thoughtful Journey</span>
           </div>
 
           <div class="title-lockup">
-            <h1 class="hero-title">牧江川</h1>
+            <h1 class="hero-title" data-text="牧江川">牧江川</h1>
             <span class="vertical-poem" aria-hidden="true">愿识乾坤大<br>也怜草木青</span>
+          </div>
+
+          <div class="role-ticker">
+            <span class="mono ticker-prefix">ROLE //</span>
+            <span id="role-typed" class="role-typed">数字人文在读博士</span>
+            <span class="typing-caret" aria-hidden="true"></span>
           </div>
 
           <p class="hero-sub">
@@ -80,17 +98,17 @@
           </p>
 
           <p class="hero-lead">
-            非典型文科生，人类观察员，生活探险家。从中文系毕业的 IT 工程师，走向数字人文在读博士——以代码整理文献，以人文注视技术，探索<strong>人文性与数字化的融合与和谐</strong>。
+            从中文系毕业的 IT 工程师，走向数字人文在读博士——以代码整理文献，以人文注视技术，始终追求<strong>人文性与数字化的融合与和谐</strong>。
           </p>
 
           <div class="hero-metrics" aria-label="核心参数">
             <div class="metric-cell">
               <span class="metric-label mono">INIT</span>
-              <strong class="mono">1993</strong>
+              <strong class="mono counter" data-target="1993" data-decimals="0">1993</strong>
             </div>
             <div class="metric-cell">
               <span class="metric-label mono">VERSION</span>
-              <strong class="mono">2.94</strong>
+              <strong class="mono counter" data-target="2.94" data-decimals="2">2.94</strong>
             </div>
             <div class="metric-cell">
               <span class="metric-label mono">BASE</span>
@@ -103,20 +121,31 @@
           </div>
 
           <div class="hero-cta">
-            <a href="#manual" class="btn btn-primary">翻阅使用说明书</a>
-            <a href="#identity" class="btn btn-secondary">查看时空轨迹</a>
-            <a href="#connect" class="btn btn-ghost">找到我 →</a>
+            <a href="#terminal" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              进入阿斯拉达终端
+            </a>
+            <a href="#manual" class="btn btn-secondary">生成直球消息</a>
+            <a href="#identity" class="btn btn-ghost">浏览经纬图 →</a>
           </div>
         </div>
 
-        <!-- Digital Humanities Interactive Radar Card -->
-        <aside class="instrument-card reveal" aria-label="人文与数字特征图谱">
+        <!-- 3D Tilt Interactive Radar Instrument Card -->
+        <aside class="instrument-card tilt-card spotlight-card reveal" id="hero-tilt-card" aria-label="人文与数字特征图谱">
+          <div class="tilt-glare" aria-hidden="true"></div>
           <div class="instrument-head">
             <div>
               <span class="mono-label">FIG. 01 // DIGITAL HUMANITIES PROFILE</span>
               <p class="instrument-title">人文 × 数字特征图谱</p>
             </div>
-            <span class="mono-badge">交互预览</span>
+            <div class="radar-mode-group" role="group" aria-label="切换雷达图视角">
+              <button type="button" class="mini-seg is-active" data-radar-mode="all">综合</button>
+              <button type="button" class="mini-seg" data-radar-mode="humanities">人文</button>
+              <button type="button" class="mini-seg" data-radar-mode="digital">数字</button>
+            </div>
           </div>
 
           <div class="radar-wrap">
@@ -131,19 +160,41 @@
           <div class="relax-bar">
             <div class="relax-meta">
               <span>松弛感初始设置值</span>
-              <span class="mono">50%</span>
+              <span class="mono counter" data-target="50" data-decimals="0" data-suffix="%">50%</span>
             </div>
             <div class="relax-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="松弛感初始设置值 50%">
               <span class="relax-fill"></span>
               <span class="relax-marker" aria-hidden="true"></span>
             </div>
-            <p class="relax-note">没有笑或看起来比较严肃时，并非不满意，只是在安静地观察与思考。</p>
+            <p class="relax-note">没笑或看起来比较严肃时，并非不满意，只是在安静地观察与思考。</p>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Section 01: Identity Timeline + Spatial Humanities Map -->
+    <!-- Infinite Subtle Ticker Band -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track mono">
+        <span>GUARDIAN-III · v2.94</span><span class="sep">✦</span>
+        <span>DIGITAL HUMANITIES</span><span class="sep">✦</span>
+        <span>强文字 · 弱语音</span><span class="sep">✦</span>
+        <span>先线上 · 后线下</span><span class="sep">✦</span>
+        <span>愿识乾坤大，也怜草木青</span><span class="sep">✦</span>
+        <span>INTJ · 1993</span><span class="sep">✦</span>
+        <span>安庆 → 皖南 → 岭南 → 江南 → 上海</span><span class="sep">✦</span>
+        <span>古代/现代汉语 · 中国文学史 · PMBOK · PYTHON</span><span class="sep">✦</span>
+        <span>GUARDIAN-III · v2.94</span><span class="sep">✦</span>
+        <span>DIGITAL HUMANITIES</span><span class="sep">✦</span>
+        <span>强文字 · 弱语音</span><span class="sep">✦</span>
+        <span>先线上 · 后线下</span><span class="sep">✦</span>
+        <span>愿识乾坤大，也怜草木青</span><span class="sep">✦</span>
+        <span>INTJ · 1993</span><span class="sep">✦</span>
+        <span>安庆 → 皖南 → 岭南 → 江南 → 上海</span><span class="sep">✦</span>
+        <span>古代/现代汉语 · 中国文学史 · PMBOK · PYTHON</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- Section 01: Biography & Animated Spatial Route Map -->
     <section id="identity" class="section section-bordered">
       <div class="container">
         <div class="section-head reveal">
@@ -152,13 +203,12 @@
             <span class="section-kicker mono">BIOGRAPHY &amp; SPATIAL HUMANITIES</span>
           </div>
           <h2 class="section-title">身份演进与时空轨迹</h2>
-          <p class="section-desc">从文本的细读到数据的建模，时间轴记录角色迁徙，空间图勾勒行走脉络。</p>
+          <p class="section-desc">从文本细读到数据建模，点击「巡航播放」可沿航线自动漫游五个成长与常驻坐标。</p>
         </div>
 
         <div class="bio-layout">
-          <!-- Left: Editorial Timeline -->
           <div class="timeline-col reveal">
-            <article class="timeline-item">
+            <article class="timeline-item spotlight-card">
               <div class="tl-marker"><span class="mono">01</span></div>
               <div class="tl-content">
                 <div class="tl-meta">
@@ -166,11 +216,11 @@
                   <span class="tl-tag">工程实践</span>
                 </div>
                 <h3>中文系毕业的 IT 工程师</h3>
-                <p>参与并管理过大数据文本分析、银行金融风控引擎等项目，建立起系统架构思维与结构化项目管理方法。</p>
+                <p>参与并管理过大数据文本分析、银行金融风控引擎等项目，在工程实践中建立系统思维与项目管理方法。</p>
               </div>
             </article>
 
-            <article class="timeline-item is-present">
+            <article class="timeline-item is-present spotlight-card">
               <div class="tl-marker"><span class="mono">02</span></div>
               <div class="tl-content">
                 <div class="tl-meta">
@@ -182,7 +232,7 @@
               </div>
             </article>
 
-            <article class="timeline-item">
+            <article class="timeline-item spotlight-card">
               <div class="tl-marker"><span class="mono">03</span></div>
               <div class="tl-content">
                 <div class="tl-meta">
@@ -194,7 +244,7 @@
               </div>
             </article>
 
-            <article class="timeline-item">
+            <article class="timeline-item spotlight-card">
               <div class="tl-marker"><span class="mono">04</span></div>
               <div class="tl-content">
                 <div class="tl-meta">
@@ -207,35 +257,49 @@
             </article>
           </div>
 
-          <!-- Right: Interactive Spatial Route SVG Map -->
-          <div class="map-card reveal">
+          <!-- Interactive Spatial Route SVG Map with Animated Beacon -->
+          <div class="map-card spotlight-card reveal">
             <div class="instrument-head">
               <div>
                 <span class="mono-label">FIG. 02 // GEOGRAPHIC TRAJECTORY</span>
                 <p class="instrument-title">行走经纬图 · 江南与岭南</p>
               </div>
-              <span class="mono-badge">点击站点</span>
+              <button type="button" id="route-play-btn" class="mini-action mono">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>巡航播放</span>
+              </button>
             </div>
 
             <div class="route-svg-wrap">
               <svg id="route-svg" class="route-svg" viewBox="0 0 420 340" role="img" aria-label="牧江川从安庆、皖南、岭南、江南到上海的时空轨迹示意图">
-                <!-- Background grid & topographic arcs -->
                 <defs>
                   <pattern id="map-grid" width="42" height="42" patternUnits="userSpaceOnUse">
                     <path d="M 42 0 L 0 0 0 42" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>
                   </pattern>
+                  <radialGradient id="beacon-glow">
+                    <stop offset="0%" stop-color="#A63D2F" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#A63D2F" stop-opacity="0"/>
+                  </radialGradient>
                 </defs>
-                <rect x="0" y="0" width="420" height="340" fill="url(#map-grid)" class="map-grid-rect"/>
+                <rect x="0" y="0" width="420" height="340" fill="url(#map-grid)"/>
 
-                <!-- Stylized contour rings for spatial feel -->
-                <g class="map-contours" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
+                <!-- Compass Rose -->
+                <g transform="translate(376, 46)" class="compass-rose" opacity="0.5">
+                  <circle cx="0" cy="0" r="18" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2"/>
+                  <path d="M0 -22 L4 0 L0 22 L-4 0 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+                  <path d="M0 -22 L4 0 L0 0 Z" fill="currentColor"/>
+                  <text x="0" y="-26" text-anchor="middle" font-size="8" font-family="monospace" fill="currentColor">N</text>
+                </g>
+
+                <!-- Stylized contour rings -->
+                <g fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
                   <ellipse cx="322" cy="126" rx="74" ry="56"/>
                   <ellipse cx="322" cy="126" rx="112" ry="86" stroke-dasharray="4 6"/>
                   <ellipse cx="145" cy="260" rx="88" ry="48"/>
                   <ellipse cx="182" cy="138" rx="92" ry="62" stroke-dasharray="2 5"/>
                 </g>
 
-                <!-- Stylized Yangtze River curve -->
+                <!-- Stylized Yangtze River -->
                 <path d="M 28 190 C 90 172, 130 144, 185 138 C 235 132, 260 108, 305 112 C 330 114, 345 119, 385 118"
                       fill="none" class="map-river" stroke-width="2.2" stroke-linecap="round"/>
                 <text x="40" y="182" class="map-water-label">长江流域</text>
@@ -253,10 +317,20 @@
                       d="M 146 150 Q 176 178, 212 174 Q 204 242, 160 264 Q 248 250, 276 154 Q 308 134, 336 126"
                       fill="none" class="map-route-line" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
 
-                <!-- Network Home link to Nanjing -->
+                <!-- Moving spacecraft beacon along the route -->
+                <g class="voyage-beacon" aria-hidden="true">
+                  <circle r="10" fill="url(#beacon-glow)">
+                    <animateMotion dur="9s" repeatCount="indefinite" path="M 146 150 Q 176 178, 212 174 Q 204 242, 160 264 Q 248 250, 276 154 Q 308 134, 336 126"/>
+                  </circle>
+                  <circle r="3.4" class="beacon-core">
+                    <animateMotion dur="9s" repeatCount="indefinite" path="M 146 150 Q 176 178, 212 174 Q 204 242, 160 264 Q 248 250, 276 154 Q 308 134, 336 126"/>
+                  </circle>
+                </g>
+
+                <!-- Network Home link -->
                 <path d="M 244 106 Q 290 108, 336 126" fill="none" class="map-net-line" stroke-width="1.2" stroke-dasharray="2 4"/>
 
-                <!-- Station Nodes -->
+                <!-- Stations -->
                 <g class="map-node" data-stop="anqing" tabindex="0" role="button" aria-label="安庆：长大">
                   <circle cx="146" cy="150" r="14" class="node-halo"/>
                   <circle cx="146" cy="150" r="5.5" class="node-dot"/>
@@ -316,7 +390,7 @@
       </div>
     </section>
 
-    <!-- Section 02: Interactive Knowledge Architecture (Digital Humanities Graph) -->
+    <!-- Section 02: Animated Knowledge Graph -->
     <section id="system" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
@@ -325,27 +399,31 @@
             <span class="section-kicker mono">KNOWLEDGE PIPELINE &amp; LANGUAGE</span>
           </div>
           <h2 class="section-title">知识架构与语言程序</h2>
-          <p class="section-desc">从训练语料到核心运行程序，再到多语言接口——点击或悬停节点可追踪依赖连线。</p>
+          <p class="section-desc">光脉冲沿数据流向持续传递——悬停或点击任意节点，锁定查看该模块在人文与工程之间的作用。</p>
         </div>
 
-        <!-- Interactive Flow Graph -->
-        <div class="graph-card reveal">
+        <div class="graph-card spotlight-card reveal">
           <div class="instrument-head">
             <div>
-              <span class="mono-label">FIG. 03 // SYSTEM ARCHITECTURE</span>
+              <span class="mono-label">FIG. 03 // LIVE DATA FLOW GRAPH</span>
               <p class="instrument-title">训练集 → 主要程序 → 输入/输出流向</p>
             </div>
-            <span class="mono-badge">悬停高亮链路</span>
+            <span class="mono-badge">点击锁定节点</span>
           </div>
 
           <div class="kg-wrapper">
-            <svg id="kg-svg" class="kg-svg" viewBox="0 0 880 280" role="img" aria-label="关键训练集与主要程序的关联图谱"></svg>
+            <svg id="kg-svg" class="kg-svg" viewBox="0 0 880 286" role="img" aria-label="关键训练集与主要程序的关联图谱"></svg>
+          </div>
+
+          <div id="kg-inspector" class="kg-inspector" aria-live="polite">
+            <span class="mono kg-ins-tag" id="kg-ins-tag">NODE // OVERVIEW</span>
+            <strong id="kg-ins-title">人文与计算双轨并行的个人系统</strong>
+            <p id="kg-ins-desc">悬停或点击上方任意节点，查看「古代/现代汉语、中国文学史、PMBOK、Python」如何驱动四大核心运行程序。</p>
           </div>
         </div>
 
-        <!-- Language Proficiency Visual Cards -->
         <div class="lang-grid reveal">
-          <article class="lang-card">
+          <article class="lang-card spotlight-card">
             <div class="lang-top">
               <strong>普通话</strong>
               <span class="mono lang-level">主要 · 二级甲等</span>
@@ -354,7 +432,7 @@
             <small>口头表达与学术交流主通道</small>
           </article>
 
-          <article class="lang-card">
+          <article class="lang-card spotlight-card">
             <div class="lang-top">
               <strong>简体中文</strong>
               <span class="mono lang-level">主要 · 熟练</span>
@@ -363,7 +441,7 @@
             <small>日常写作、文档沟通与批判性阅读</small>
           </article>
 
-          <article class="lang-card">
+          <article class="lang-card spotlight-card">
             <div class="lang-top">
               <strong>繁体中文</strong>
               <span class="mono lang-level">次要 · 熟悉</span>
@@ -372,7 +450,7 @@
             <small>古籍文献、人文史料与跨语境阅读</small>
           </article>
 
-          <article class="lang-card">
+          <article class="lang-card spotlight-card">
             <div class="lang-top">
               <strong>英语 / 英文</strong>
               <span class="mono lang-level">次要 · CET-6</span>
@@ -384,21 +462,65 @@
       </div>
     </section>
 
-    <!-- Section 03: User Manual with Visual Weekly Rhythm & Protocol Flow -->
-    <section id="manual" class="section section-bordered">
+    <!-- Section 03: Interactive Asurada Terminal Console -->
+    <section id="terminal" class="section section-bordered">
       <div class="container">
         <div class="section-head reveal">
           <div class="head-eyebrow">
             <span class="section-num mono">03</span>
-            <span class="section-kicker mono">OPERATING MANUAL &amp; SLA</span>
+            <span class="section-kicker mono">INTERACTIVE CONSOLE // ASURADA-MODE</span>
           </div>
-          <h2 class="section-title">个人使用说明书</h2>
-          <p class="section-desc">像查阅 API 文档一样快速了解我的沟通协议、作息节律、环境偏好与维护指南。</p>
+          <h2 class="section-title">守护者三号 · 交互终端</h2>
+          <p class="section-desc">致敬「阿斯拉达式车载系统」设定。点击快捷指令，或直接输入 <code>help</code> 与这个页面对话。</p>
         </div>
 
-        <!-- Visual SLA & Weekly Rhythm Row -->
+        <div class="terminal-shell reveal">
+          <div class="terminal-topbar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="td-red"></span>
+              <span class="td-amber"></span>
+              <span class="td-green"></span>
+            </div>
+            <div class="terminal-title mono">guardian-iii@mujiangchuan: ~/manual (v2.94)</div>
+            <span class="terminal-pill mono">READY</span>
+          </div>
+
+          <div class="terminal-chips" role="group" aria-label="快捷指令">
+            <button type="button" class="term-chip mono" data-cmd="whoami">whoami</button>
+            <button type="button" class="term-chip mono" data-cmd="research">research</button>
+            <button type="button" class="term-chip mono" data-cmd="timeline">timeline</button>
+            <button type="button" class="term-chip mono" data-cmd="status">status</button>
+            <button type="button" class="term-chip mono" data-cmd="api">api</button>
+            <button type="button" class="term-chip mono" data-cmd="tea">tea</button>
+            <button type="button" class="term-chip mono" data-cmd="motto">motto</button>
+            <button type="button" class="term-chip mono" data-cmd="clear">clear</button>
+          </div>
+
+          <div id="terminal-output" class="terminal-output mono" aria-live="polite"></div>
+
+          <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+            <span class="term-prompt mono">visitor@shanghai:~$</span>
+            <input id="terminal-input" type="text" placeholder="输入指令，例如 help、whoami、api、tea ..." aria-label="终端指令输入框" />
+            <button type="submit" class="term-submit mono">RUN ↵</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: User Manual + Interactive Brief Builder -->
+    <section id="manual" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="head-eyebrow">
+            <span class="section-num mono">04</span>
+            <span class="section-kicker mono">OPERATING MANUAL &amp; BRIEF BUILDER</span>
+          </div>
+          <h2 class="section-title">个人使用说明书与直球生成器</h2>
+          <p class="section-desc">保留完整协作手册，并提供一个能自动避开有课时间、生成「打直球」微信消息的小工具。</p>
+        </div>
+
         <div class="manual-overview reveal">
-          <div class="protocol-card">
+          <div class="protocol-card spotlight-card">
             <div class="instrument-head">
               <span class="mono-label">FIG. 04 // ESCALATION PROTOCOL</span>
               <span class="mono-badge">3 回合规则</span>
@@ -429,7 +551,7 @@
             </div>
           </div>
 
-          <div class="rhythm-card">
+          <div class="rhythm-card spotlight-card">
             <div class="instrument-head">
               <span class="mono-label">FIG. 05 // WEEKLY RHYTHM</span>
               <span class="mono-badge">8:00 起 · 校内午餐</span>
@@ -447,17 +569,77 @@
           </div>
         </div>
 
-        <!-- Tabbed Details -->
+        <!-- Tabbed Manual + Brief Builder -->
         <div class="manual-shell reveal">
           <div class="tablist" role="tablist" aria-label="使用说明书分类">
-            <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-protocol" id="tab-protocol" type="button">交互指南</button>
+            <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-builder" id="tab-builder" type="button">✦ 直球消息生成器</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-protocol" id="tab-protocol" type="button">交互指南</button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-env" id="tab-env" type="button">环境与话题</button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-users" id="tab-users" type="button">用户管理</button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-maint" id="tab-maint" type="button">保养与维护</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-maint" id="tab-maint">保养与维护</button>
           </div>
 
           <div class="tab-panels">
-            <div class="tab-panel is-active" id="panel-protocol" role="tabpanel" aria-labelledby="tab-protocol">
+            <!-- Panel 0: Interactive Straight-Ball Brief Builder -->
+            <div class="tab-panel is-active" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+              <div class="builder-grid">
+                <div class="builder-form">
+                  <div class="field-group">
+                    <label>事项类型</label>
+                    <div class="seg-row" data-field="topic">
+                      <button type="button" class="seg-btn is-active" data-val="数字人文交流">数字人文交流</button>
+                      <button type="button" class="seg-btn" data-val="商业案例探讨">商业案例探讨</button>
+                      <button type="button" class="seg-btn" data-val="约喝茶 1V1">约喝茶 1V1</button>
+                      <button type="button" class="seg-btn" data-val="公益 / 新想法">公益 / 新想法</button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label>优先级（SLA）</label>
+                    <div class="seg-row" data-field="urgency">
+                      <button type="button" class="seg-btn is-active" data-val="一般（2h内异步回复即可）">一般 ≤2h</button>
+                      <button type="button" class="seg-btn" data-val="重要（24h内回复即可）">重要 ≤24h</button>
+                      <button type="button" class="seg-btn" data-val="较紧急（文字3回合未果可转语音）">紧急 · 3回合规则</button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label>期望沟通时间</label>
+                    <div class="seg-row" data-field="slot">
+                      <button type="button" class="seg-btn is-active" data-val="周二或周四（避开有课日）">周二 / 周四</button>
+                      <button type="button" class="seg-btn" data-val="周末空闲时段">周末自由时段</button>
+                      <button type="button" class="seg-btn" data-val="纯文字异步，不限时间">纯文字异步</button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="brief-goal">一句话目标 / 需要我做什么</label>
+                    <input id="brief-goal" class="brief-input" type="text" placeholder="例如：想请教古籍文本标注方案，附了一份简短预读文档" />
+                  </div>
+
+                  <label class="check-row">
+                    <input id="brief-doc" type="checkbox" checked />
+                    <span>我已准备预读文档或文字背景（+15% 系统契合度）</span>
+                  </label>
+                </div>
+
+                <div class="builder-preview">
+                  <div class="compat-head">
+                    <span class="mono-label">COMPATIBILITY SCORE</span>
+                    <strong id="compat-score" class="mono compat-score">98%</strong>
+                  </div>
+                  <div class="compat-track"><div id="compat-fill" class="compat-fill" style="width: 98%"></div></div>
+                  <pre id="brief-output" class="brief-output"></pre>
+                  <div class="brief-actions">
+                    <button type="button" id="copy-brief-btn" class="btn btn-primary btn-sm">一键复制消息模板</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-copy="说明书">仅复制备注「说明书」</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 1: Protocol -->
+            <div class="tab-panel" id="panel-protocol" role="tabpanel" aria-labelledby="tab-protocol" hidden>
               <div class="manual-grid">
                 <div class="manual-block">
                   <h3>交互方式与风格</h3>
@@ -485,6 +667,7 @@
               </div>
             </div>
 
+            <!-- Panel 2: Environment & Topics -->
             <div class="tab-panel" id="panel-env" role="tabpanel" aria-labelledby="tab-env" hidden>
               <div class="manual-grid">
                 <div class="manual-block">
@@ -517,6 +700,7 @@
               </div>
             </div>
 
+            <!-- Panel 3: User Management -->
             <div class="tab-panel" id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
               <div class="manual-grid">
                 <div class="manual-block list-allow">
@@ -538,6 +722,7 @@
               </div>
             </div>
 
+            <!-- Panel 4: Maintenance -->
             <div class="tab-panel" id="panel-maint" role="tabpanel" aria-labelledby="tab-maint" hidden>
               <div class="manual-grid">
                 <div class="manual-block">
@@ -561,12 +746,12 @@
       </div>
     </section>
 
-    <!-- Section 04: Connect -->
-    <section id="connect" class="section section-alt">
+    <!-- Section 05: Connect -->
+    <section id="connect" class="section section-bordered">
       <div class="container">
         <div class="section-head reveal">
           <div class="head-eyebrow">
-            <span class="section-num mono">04</span>
+            <span class="section-num mono">05</span>
             <span class="section-kicker mono">TRANSMISSION &amp; CONTACT</span>
           </div>
           <h2 class="section-title">哪里可以找到我</h2>
@@ -574,7 +759,7 @@
         </div>
 
         <div class="connect-grid">
-          <article class="qr-card reveal">
+          <article class="qr-card spotlight-card reveal">
             <div class="qr-frame qr-frame-dark">
               <img src="assets/qrcode-gzh.png" alt="微信公众号守护者三号二维码" loading="lazy" width="260" height="311" />
             </div>
@@ -586,7 +771,7 @@
             </div>
           </article>
 
-          <article class="qr-card reveal">
+          <article class="qr-card spotlight-card reveal">
             <div class="qr-frame">
               <img src="assets/qrcode-wechat.jpg" alt="牧江川个人微信二维码" loading="lazy" width="260" height="377" />
             </div>
@@ -614,10 +799,27 @@
       <div class="footer-meta mono">
         <span>GUARDIAN-III · v2.94</span>
         <span class="sep">/</span>
+        <button type="button" class="footer-cmd" id="footer-cmd-btn">⌘K 指令面板</button>
+        <span class="sep">/</span>
         <a href="#top">TOP ↑</a>
       </div>
     </div>
   </footer>
+
+  <!-- Command Palette (⌘K) -->
+  <div id="cmd-backdrop" class="cmd-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="快捷指令面板">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="cmd-input" type="text" placeholder="搜索章节、切换主题或复制备注..." autocomplete="off" />
+        <kbd class="mono">ESC</kbd>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script src="script.js"></script>
