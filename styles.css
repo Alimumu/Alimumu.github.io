@@ -1697,7 +1697,7 @@ button { font-family: inherit; }
 @keyframes starship-warp {
   0% { transform: translate3d(var(--ship-x), var(--ship-y), 0) scale(1); }
   18% { transform: translate3d(calc(var(--ship-x) - 14px), var(--ship-y), 0) scale(0.995); }
-  62% { transform: translate3d(calc(var(--ship-x) + 54px), calc(var(--ship-y) - 3px), 0) scale(1.035); }
+  62% { transform: translate3d(calc(var(--ship-x) + min(4vw, 40px)), calc(var(--ship-y) - 3px), 0) scale(1.035); }
   100% { transform: translate3d(var(--ship-x), var(--ship-y), 0) scale(1); }
 }
 @keyframes starship-speed {
@@ -1782,10 +1782,10 @@ button { font-family: inherit; }
 .sun:nth-of-type(3), .lenses button:nth-child(3) { color: var(--bronze); }
 .sun circle:first-child { fill-opacity: .18; }
 .sun.selected circle:first-child, .sun:hover circle:first-child { stroke: currentColor; }
-.sun circle:last-child { stroke: #fff4cb; stroke-width: 2; filter: drop-shadow(0 0 7px currentColor); }
+.sun circle:nth-child(2) { stroke: #fff4cb; stroke-width: 2; filter: drop-shadow(0 0 7px currentColor); }
 .flight-window .starship-flight { top: auto; bottom: 0; right: 0; width: 98%; opacity: 1; pointer-events: none; }
 .starship-flight img { display: block; width: 100%; transform: rotate(-4deg); transition: filter .3s; }
-.is-warp .starship-flight img { filter: brightness(1.35) drop-shadow(-22px 4px 12px #65f4ff88); }
+.is-warp .starship-flight img { filter: brightness(1.18) drop-shadow(-10px 3px 8px #65f4ff77); }
 .lenses { justify-content: center; gap: 10%; }
 .lenses button { background: none; border: 0; font: 16px var(--font-serif); padding: 8px 3px; }
 .lenses button::before { content: '●'; font-size: 10px; margin-right: 8px; }
@@ -1850,5 +1850,26 @@ button { font-family: inherit; }
 }
 @media(max-width:1024px) and (prefers-reduced-motion:no-preference) {
   .hero.is-warp .starship-flight { animation: departure 1.6s ease both; }
-  @keyframes departure { 20% { transform: translateX(-2%); } 60% { transform: translateX(6%); } }
+  @keyframes departure { 20% { transform: translateX(-2%); } 60% { transform: translateX(3%); } }
+}
+
+.warp-btn[aria-busy="true"] { background: var(--seal); color: var(--bg); opacity: 1; }
+.flight-window .starship-flight::before {
+  content: "";
+  position: absolute;
+  right: 93%;
+  top: 62%;
+  width: 23%;
+  height: 17%;
+  background: radial-gradient(ellipse at right, white, #4efaff 18%, #00acdc66 45%, transparent 72%);
+  transform-origin: right center;
+  transform: rotate(-4deg) scaleX(0);
+  transition: transform .25s;
+}
+.is-warp .flight-window .starship-flight::before { transform: rotate(-4deg) scaleX(1); }
+.sun .hit { pointer-events: none; }
+@media (pointer: coarse) {
+  .sun .hit { pointer-events: all; }
+  .sun.selected circle:first-child { stroke: currentColor; stroke-width: 2; }
+  .lenses button { min-height: 44px; }
 }

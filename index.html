@@ -19,7 +19,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="stylesheet" href="styles.css?v=4.0.1" />
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -130,9 +130,9 @@
             <svg id="sky" viewBox="-280 -116 560 232" role="img" aria-label="三颗等质量恒星在引力作用下沿八字形轨道运动">
               <path d="M-270 0H270M0 -110V110" stroke="currentColor" opacity=".25" stroke-dasharray="2 5"/>
               <path id="orbit" fill="none" stroke="currentColor" opacity=".65"/>
-              <g class="sun"><circle r="21"/><circle r="9"/></g>
-              <g class="sun"><circle r="21"/><circle r="9"/></g>
-              <g class="sun"><circle r="21"/><circle r="9"/></g>
+              <g class="sun"><circle r="21"/><circle r="9"/><circle class="hit" r="52" fill="transparent"/></g>
+              <g class="sun"><circle r="21"/><circle r="9"/><circle class="hit" r="52" fill="transparent"/></g>
+              <g class="sun"><circle r="21"/><circle r="9"/><circle class="hit" r="52" fill="transparent"/></g>
             </svg>
             <div class="starship-flight" id="starship-flight"><img src="assets/guardian.png" alt="守护者三号深空科考舰，铜色浑仪环环绕档案舱" fetchpriority="high"/></div>
           </div>
@@ -896,6 +896,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script src="gravity.js"></script>
-  <script src="script.js?v=4.0"></script>
+  <script src="script.js?v=4.0.1"></script>
 </body>
 </html>

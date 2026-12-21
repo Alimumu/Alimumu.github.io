@@ -337,6 +337,8 @@
   /* 6. Three-Body Starship: pointer parallax + Forward Four */
   var starshipScene = hero;
   var warpBtn = document.getElementById('warp-btn');
+  var warpLabel = warpBtn.querySelector('strong');
+  var flightWindow = document.querySelector('.flight-window');
   var warpStatus = document.getElementById('warp-status');
   // Keep one control and its keyboard focus order across layouts.
   var compactFlight = window.matchMedia('(max-width: 900px)');
@@ -352,6 +354,7 @@
   function resetWarp() {
     if (hero) hero.classList.remove('is-warp');
     if (warpBtn) {
+      warpLabel.textContent = '前进四';
       warpBtn.disabled = false;
       warpBtn.removeAttribute('aria-busy');
     }
@@ -362,6 +365,11 @@
   function engageWarp() {
     if (!warpBtn || warpBtn.disabled) return;
     clearTimeout(warpTimer);
+    var bounds = flightWindow.getBoundingClientRect();
+    if (bounds.bottom > window.innerHeight - 16 || bounds.top < 66) {
+      flightWindow.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    warpLabel.textContent = '推进中';
     warpBtn.disabled = true;
     warpBtn.setAttribute('aria-busy', 'true');
     if (hero && !prefersReduced) hero.classList.add('is-warp');
