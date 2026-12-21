@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>牧江川 · 守护者三号 | 数字人文个人主页与阿斯拉达控制台</title>
-  <meta name="description" content="牧江川的个人对外主页与使用说明书（模拟车载系统版）。INTJ，中文系出身的 IT 工程师，数字人文在读博士。愿识乾坤大，也怜草木青。" />
-  <meta property="og:title" content="牧江川 · 守护者三号 | v2.94" />
+  <title>牧江川 · 守护者三号 | 人类文明深空科考舰</title>
+  <meta name="description" content="牧江川的个人对外主页与使用说明书（深空观测版）。INTJ，中文系出身的 IT 工程师，数字人文在读博士。愿识乾坤大，也怜草木青。" />
+  <meta property="og:title" content="牧江川 · 守护者三号 | v4.0" />
   <meta property="og:description" content="追求人文性和数字化的融合与和谐。交互式数字人文个人主页、空间经纬图、知识图谱与协作控制台。" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23A63D2F'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23F5F1E8' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23F5F1E8'%3E%E7%89%A7%3C/text%3E%3C/svg%3E" />
@@ -19,7 +19,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4.0" />
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -69,21 +69,38 @@
       <canvas id="constellation-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="hero-astrolabe" aria-hidden="true">
+        <span class="hero-orbit hero-orbit-a"></span>
+        <span class="hero-orbit hero-orbit-b"></span>
+        <span class="hero-orbit hero-orbit-c"></span>
+        <span class="hero-meridian"></span>
+        <span class="hero-coordinate coord-n">N 31°14′</span>
+        <span class="hero-coordinate coord-e">E 121°28′</span>
+        <span class="hero-coordinate coord-caption">CELESTIAL ARCHIVE · GUARDIAN III</span>
+      </div>
 
+      <div class="starship-scene" aria-hidden="true">
+        <div class="starship-backdrop">
+          <img src="assets/starship-dock.webp" alt="" width="997" height="1500" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="starship-speed-lines">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="archive-kicker">
             <span class="archive-tag mono">
               <span class="pulse-dot" aria-hidden="true"></span>
-              FOLIO 00
+              守护者三号
             </span>
             <span class="archive-sep"></span>
-            <span class="mono">OS: INTJ · I Navigate Thoughtful Journey</span>
+            <span class="mono">人类文明深空科考舰</span>
           </div>
 
           <div class="title-lockup">
             <h1 class="hero-title" data-text="牧江川">牧江川</h1>
-            <span class="vertical-poem" aria-hidden="true">愿识乾坤大<br>也怜草木青</span>
+            <span class="vertical-poem" aria-hidden="true"><span>愿识乾坤大</span><br> <span>也怜草木青</span></span>
           </div>
 
           <div class="role-ticker">
@@ -92,33 +109,7 @@
             <span class="typing-caret" aria-hidden="true"></span>
           </div>
 
-          <p class="hero-sub">
-            <span class="sub-badge">守护者三号</span>
-            <span>是游弋在孤独星球的科考船，也是流浪在浩瀚宇宙的飞行器。</span>
-          </p>
-
-          <p class="hero-lead">
-            从中文系毕业的 IT 工程师，走向数字人文在读博士——以代码整理文献，以人文注视技术，始终追求<strong>人文性与数字化的融合与和谐</strong>。
-          </p>
-
-          <div class="hero-metrics" aria-label="核心参数">
-            <div class="metric-cell">
-              <span class="metric-label mono">INIT</span>
-              <strong class="mono counter" data-target="1993" data-decimals="0">1993</strong>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-label mono">VERSION</span>
-              <strong class="mono counter" data-target="2.94" data-decimals="2">2.94</strong>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-label mono">BASE</span>
-              <strong>上海 / 南京</strong>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-label mono">SLA</span>
-              <strong class="mono">2h · 24h</strong>
-            </div>
-          </div>
+          <p class="hero-lead">中文系毕业，做过 IT 工程师。<br>现在读数字人文博士，用代码整理文献，<br>也在街头收集有意思的文案。</p>
 
           <div class="hero-cta">
             <a href="#terminal" class="btn btn-primary">
@@ -126,69 +117,73 @@
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
-              进入阿斯拉达终端
+              舰载终端
             </a>
             <a href="#manual" class="btn btn-secondary">生成直球消息</a>
-            <a href="#identity" class="btn btn-ghost">浏览经纬图 →</a>
+            <a href="#identity" class="btn btn-ghost">认识我 →</a>
           </div>
         </div>
 
-        <!-- 3D Tilt Interactive Radar Instrument Card -->
-        <aside class="instrument-card tilt-card spotlight-card reveal" id="hero-tilt-card" aria-label="人文与数字特征图谱">
-          <div class="tilt-glare" aria-hidden="true"></div>
-          <div class="instrument-head">
-            <div>
-              <span class="mono-label">FIG. 01 // DIGITAL HUMANITIES PROFILE</span>
-              <p class="instrument-title">人文 × 数字特征图谱</p>
-            </div>
-            <div class="radar-mode-group" role="group" aria-label="切换雷达图视角">
-              <button type="button" class="mini-seg is-active" data-radar-mode="all">综合</button>
-              <button type="button" class="mini-seg" data-radar-mode="humanities">人文</button>
-              <button type="button" class="mini-seg" data-radar-mode="digital">数字</button>
-            </div>
+        <figure class="orrery">
+          <div class="sky-head mono"><span>三体观测　/　等质量周期轨道</span><button id="orbit-toggle" class="mini-action">暂停运动</button></div>
+          <div class="flight-window">
+            <svg id="sky" viewBox="-280 -116 560 232" role="img" aria-label="三颗等质量恒星在引力作用下沿八字形轨道运动">
+              <path d="M-270 0H270M0 -110V110" stroke="currentColor" opacity=".25" stroke-dasharray="2 5"/>
+              <path id="orbit" fill="none" stroke="currentColor" opacity=".65"/>
+              <g class="sun"><circle r="21"/><circle r="9"/></g>
+              <g class="sun"><circle r="21"/><circle r="9"/></g>
+              <g class="sun"><circle r="21"/><circle r="9"/></g>
+            </svg>
+            <div class="starship-flight" id="starship-flight"><img src="assets/guardian.png" alt="守护者三号深空科考舰，铜色浑仪环环绕档案舱" fetchpriority="high"/></div>
           </div>
-
-          <div class="radar-wrap">
-            <svg id="radar-svg" class="radar-svg" viewBox="0 0 360 320" role="img" aria-label="牧江川人文与数字六维特征雷达图"></svg>
-          </div>
-
-          <div id="radar-detail" class="radar-detail" aria-live="polite">
-            <strong id="radar-detail-title">悬停或点击图谱节点</strong>
-            <span id="radar-detail-desc">查看对应来自《个人使用说明书》的能力线索与设定依据。</span>
-          </div>
-
-          <div class="relax-bar">
-            <div class="relax-meta">
-              <span>松弛感初始设置值</span>
-              <span class="mono counter" data-target="50" data-decimals="0" data-suffix="%">50%</span>
-            </div>
-            <div class="relax-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="松弛感初始设置值 50%">
-              <span class="relax-fill"></span>
-              <span class="relax-marker" aria-hidden="true"></span>
-            </div>
-            <p class="relax-note">没笑或看起来比较严肃时，并非不满意，只是在安静地观察与思考。</p>
-          </div>
-        </aside>
+          <div class="lenses" role="group" aria-label="切换观测手记"><button aria-pressed="true">细读</button><button aria-pressed="false">计算</button><button aria-pressed="false">观察</button></div>
+          <figcaption aria-live="polite">读一则文案，试着换掉其中的动词。语气变了多少？</figcaption>
+        </figure>
       </div>
+
+      <div class="container starship-console reveal">
+        <div class="starship-console-readout">
+          <span class="console-crosshair" aria-hidden="true"></span>
+          <div>
+            <span class="mono">GUARDIAN III　/　深空导航</span>
+            <p id="warp-status" aria-live="polite">聚变推进器待机 · 航向已锁定</p>
+          </div>
+        </div>
+        <div class="warp-telemetry mono" aria-hidden="true">
+          <span>HULL <b>100%</b></span>
+          <span>REACTOR <b>READY</b></span>
+        </div>
+        <button type="button" id="warp-btn" class="warp-btn" aria-describedby="warp-status">
+          <span class="warp-btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 5l7 7-7 7"/><path d="M4 7v10" opacity="0.5"/></svg>
+          </span>
+          <span><strong>前进四</strong><small class="mono">FORWARD FOUR</small></span>
+        </button>
+      </div>
+
+      <a class="hero-scroll-cue mono" href="#identity" aria-label="向下滚动，进入时空经纬图">
+        <span>SCROLL TO NAVIGATE</span>
+        <i aria-hidden="true"></i>
+      </a>
     </section>
 
     <!-- Infinite Subtle Ticker Band -->
     <div class="ticker-band" aria-hidden="true">
       <div class="ticker-track mono">
-        <span>GUARDIAN-III · v2.94</span><span class="sep">✦</span>
+        <span>GUARDIAN-III · v4.0</span><span class="sep">✦</span>
         <span>DIGITAL HUMANITIES</span><span class="sep">✦</span>
         <span>强文字 · 弱语音</span><span class="sep">✦</span>
         <span>先线上 · 后线下</span><span class="sep">✦</span>
         <span>愿识乾坤大，也怜草木青</span><span class="sep">✦</span>
-        <span>INTJ · 1993</span><span class="sep">✦</span>
+        <span>INTJ · 1993 · I Navigate Thoughtful Journey</span><span class="sep">✦</span>
         <span>安庆 → 皖南 → 岭南 → 江南 → 上海</span><span class="sep">✦</span>
         <span>古代/现代汉语 · 中国文学史 · PMBOK · PYTHON</span><span class="sep">✦</span>
-        <span>GUARDIAN-III · v2.94</span><span class="sep">✦</span>
+        <span>GUARDIAN-III · v4.0</span><span class="sep">✦</span>
         <span>DIGITAL HUMANITIES</span><span class="sep">✦</span>
         <span>强文字 · 弱语音</span><span class="sep">✦</span>
         <span>先线上 · 后线下</span><span class="sep">✦</span>
         <span>愿识乾坤大，也怜草木青</span><span class="sep">✦</span>
-        <span>INTJ · 1993</span><span class="sep">✦</span>
+        <span>INTJ · 1993 · I Navigate Thoughtful Journey</span><span class="sep">✦</span>
         <span>安庆 → 皖南 → 岭南 → 江南 → 上海</span><span class="sep">✦</span>
         <span>古代/现代汉语 · 中国文学史 · PMBOK · PYTHON</span><span class="sep">✦</span>
       </div>
@@ -202,9 +197,32 @@
             <span class="section-num mono">01</span>
             <span class="section-kicker mono">BIOGRAPHY &amp; SPATIAL HUMANITIES</span>
           </div>
-          <h2 class="section-title">身份演进与时空轨迹</h2>
+          <h2 class="section-title">地球航迹</h2>
+          <p class="hero-lead">
+            从中文系毕业的 IT 工程师，走向数字人文在读博士——以代码整理文献，以人文注视技术，始终追求<strong>人文性与数字化的融合与和谐</strong>。
+          </p>
+
           <p class="section-desc">从文本细读到数据建模，点击「巡航播放」可沿航线自动漫游五个成长与常驻坐标。</p>
         </div>
+
+          <div class="hero-metrics" aria-label="核心参数">
+            <div class="metric-cell">
+              <span class="metric-label mono">INIT</span>
+              <strong class="mono counter" data-target="1993" data-decimals="0">1993</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label mono">VERSION</span>
+              <strong class="mono counter" data-target="4.0" data-decimals="1">4.0</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label mono">BASE</span>
+              <strong>上海 / 南京</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label mono">SLA</span>
+              <strong class="mono">2h · 24h</strong>
+            </div>
+          </div>
 
         <div class="bio-layout">
           <div class="timeline-col reveal">
@@ -398,7 +416,7 @@
             <span class="section-num mono">02</span>
             <span class="section-kicker mono">KNOWLEDGE PIPELINE &amp; LANGUAGE</span>
           </div>
-          <h2 class="section-title">知识架构与语言程序</h2>
+          <h2 class="section-title">观测方法与知识图谱</h2>
           <p class="section-desc">光脉冲沿数据流向持续传递——悬停或点击任意节点，锁定查看该模块在人文与工程之间的作用。</p>
         </div>
 
@@ -408,10 +426,10 @@
               <span class="mono-label">FIG. 03 // LIVE DATA FLOW GRAPH</span>
               <p class="instrument-title">训练集 → 主要程序 → 输入/输出流向</p>
             </div>
-            <span class="mono-badge">点击锁定节点</span>
+            <span class="mono-badge">点击锁定节点<span class="pan-hint"> · 左右滑动查看全图</span></span>
           </div>
 
-          <div class="kg-wrapper">
+          <div class="kg-wrapper" tabindex="0" role="region" aria-label="可横向滚动的知识图谱">
             <svg id="kg-svg" class="kg-svg" viewBox="0 0 880 286" role="img" aria-label="关键训练集与主要程序的关联图谱"></svg>
           </div>
 
@@ -422,6 +440,61 @@
           </div>
         </div>
 
+        <div class="logbook">
+          <article class="notes reveal">
+            <span class="mono-label">FIELD NOTES　/　观测手记</span>
+            <h3>从一句话开始</h3>
+            <p>同一句话，写在街边招牌上和印在书页里，读起来有什么不同？</p>
+            <p>我喜欢收集日常生活中的文案。先看它用了哪些字，再用 Python 找出相近的表达，最后回到街上，看看这句话写给谁，又有谁会停下来读。</p>
+            <a href="#connect">去「守护者三号」读更多文章 ↗</a>
+          </article>
+        <!-- 3D Tilt Interactive Radar Instrument Card -->
+        <aside class="instrument-card tilt-card spotlight-card reveal" id="hero-tilt-card" aria-label="人文与数字特征图谱">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="instrument-head">
+            <div>
+              <span class="mono-label">FIG. 01 // DIGITAL HUMANITIES PROFILE</span>
+              <p class="instrument-title">人文 × 数字特征图谱</p>
+            </div>
+            <div class="radar-mode-group" role="group" aria-label="切换雷达图视角">
+              <button type="button" class="mini-seg is-active" data-radar-mode="all">综合</button>
+              <button type="button" class="mini-seg" data-radar-mode="humanities">人文</button>
+              <button type="button" class="mini-seg" data-radar-mode="digital">数字</button>
+            </div>
+          </div>
+
+          <div class="radar-wrap">
+            <div class="astro-dial" aria-hidden="true">
+              <span class="astro-ring astro-ring-outer"></span>
+              <span class="astro-ring astro-ring-middle"></span>
+              <span class="astro-ring astro-ring-inner"></span>
+              <span class="astro-cross astro-cross-x"></span>
+              <span class="astro-cross astro-cross-y"></span>
+              <span class="astro-satellite"></span>
+              <span class="astro-index mono">06 / 12 / 24</span>
+            </div>
+            <svg id="radar-svg" class="radar-svg" viewBox="0 0 360 320" role="img" aria-label="牧江川人文与数字六维特征雷达图"></svg>
+            <span class="radar-live mono" aria-hidden="true"><i></i> LIVE CELESTIAL MODEL</span>
+          </div>
+
+          <div id="radar-detail" class="radar-detail" aria-live="polite">
+            <strong id="radar-detail-title">悬停或点击图谱节点</strong>
+            <span id="radar-detail-desc">查看对应来自《个人使用说明书》的能力线索与设定依据。</span>
+          </div>
+
+          <div class="relax-bar">
+            <div class="relax-meta">
+              <span>松弛感初始设置值</span>
+              <span class="mono counter" data-target="50" data-decimals="0" data-suffix="%">50%</span>
+            </div>
+            <div class="relax-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="松弛感初始设置值 50%">
+              <span class="relax-fill"></span>
+              <span class="relax-marker" aria-hidden="true"></span>
+            </div>
+            <p class="relax-note">没笑或看起来比较严肃时，并非不满意，只是在安静地观察与思考。</p>
+          </div>
+        </aside>
+        </div>
         <div class="lang-grid reveal">
           <article class="lang-card spotlight-card">
             <div class="lang-top">
@@ -470,7 +543,7 @@
             <span class="section-num mono">03</span>
             <span class="section-kicker mono">INTERACTIVE CONSOLE // ASURADA-MODE</span>
           </div>
-          <h2 class="section-title">守护者三号 · 交互终端</h2>
+          <h2 class="section-title">舰载终端 · 阿斯拉达</h2>
           <p class="section-desc">致敬「阿斯拉达式车载系统」设定。点击快捷指令，或直接输入 <code>help</code> 与这个页面对话。</p>
         </div>
 
@@ -481,7 +554,7 @@
               <span class="td-amber"></span>
               <span class="td-green"></span>
             </div>
-            <div class="terminal-title mono">guardian-iii@mujiangchuan: ~/manual (v2.94)</div>
+            <div class="terminal-title mono">guardian-iii@mujiangchuan: ~/manual (v4.0)</div>
             <span class="terminal-pill mono">READY</span>
           </div>
 
@@ -515,7 +588,7 @@
             <span class="section-num mono">04</span>
             <span class="section-kicker mono">OPERATING MANUAL &amp; BRIEF BUILDER</span>
           </div>
-          <h2 class="section-title">个人使用说明书与直球生成器</h2>
+          <h2 class="section-title">相处指南与直球生成器</h2>
           <p class="section-desc">保留完整协作手册，并提供一个能自动避开有课时间、生成「打直球」微信消息的小工具。</p>
         </div>
 
@@ -754,7 +827,7 @@
             <span class="section-num mono">05</span>
             <span class="section-kicker mono">TRANSMISSION &amp; CONTACT</span>
           </div>
-          <h2 class="section-title">哪里可以找到我</h2>
+          <h2 class="section-title">建立通信</h2>
           <p class="section-desc">你可以通过我的文章、说明书与分享，进一步缩减你我的距离，再认识我。</p>
         </div>
 
@@ -797,7 +870,7 @@
         </div>
       </div>
       <div class="footer-meta mono">
-        <span>GUARDIAN-III · v2.94</span>
+        <span>GUARDIAN-III · v4.0</span>
         <span class="sep">/</span>
         <button type="button" class="footer-cmd" id="footer-cmd-btn">⌘K 指令面板</button>
         <span class="sep">/</span>
@@ -822,6 +895,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="script.js"></script>
+  <script src="gravity.js"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>

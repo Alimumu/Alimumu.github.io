@@ -1,7 +1,17 @@
 (function () {
   var root = document.documentElement;
+  root.classList.add('js');
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function onKeyboardActivate(el, handler) {
+    el.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handler(event);
+      }
+    });
+  }
 
   function svgEl(tag, attrs) {
     var el = document.createElementNS(SVG_NS, tag);
@@ -45,8 +55,15 @@
   var themeBtn = document.getElementById('theme-toggle');
   function toggleTheme() {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    if (next === 'dark') root.setAttribute('data-theme', 'dark');
-    else root.removeAttribute('data-theme');
+    function applyTheme() {
+      if (next === 'dark') root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+    }
+    if (document.startViewTransition && !prefersReduced) {
+      document.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
+    }
     try { localStorage.setItem('mjc-theme', next); } catch (e) {}
     showToast(next === 'dark' ? '已切换：深空星舰暗色' : '已切换：暖宣纸浅色');
   }
@@ -73,14 +90,29 @@
   setInterval(updateClock, 1000);
 
   var scrollBar = document.getElementById('scroll-progress');
+  var hero = document.querySelector('.hero');
+  var scrollTicking = false;
   function updateScrollBar() {
-    if (!scrollBar) return;
     var doc = document.documentElement;
     var total = doc.scrollHeight - doc.clientHeight;
     var pct = total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0;
-    scrollBar.style.width = pct.toFixed(2) + '%';
+    if (scrollBar) scrollBar.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
+    if (hero && !prefersReduced) {
+      var distance = Math.max(1, hero.offsetHeight * 0.85);
+      var progress = Math.max(0, Math.min(1, window.scrollY / distance));
+      hero.style.setProperty('--hero-progress', progress.toFixed(4));
+    }
   }
-  window.addEventListener('scroll', updateScrollBar, { passive: true });
+  function requestScrollUpdate() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      updateScrollBar();
+      scrollTicking = false;
+    });
+  }
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate, { passive: true });
   updateScrollBar();
 
   /* 3. Typing Role Ticker */
@@ -128,6 +160,8 @@
     var nodes = [];
     var pointer = { x: -999, y: -999 };
     var w = 0, h = 0, angle = 0;
+    var canvasVisible = true;
+    var canvasFrame = null;
 
     function resizeCanvas() {
       var rect = canvas.parentElement.getBoundingClientRect();
@@ -155,6 +189,10 @@
     }
 
     function drawFrame() {
+      if (!canvasVisible || document.hidden) {
+        canvasFrame = null;
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
       var isDark = root.getAttribute('data-theme') === 'dark';
       var lineRgb = isDark ? '102,201,184' : '27,77,69';
@@ -231,12 +269,33 @@
         ctx.fillStyle = n.seal ? sealCol : dotCol;
         ctx.fill();
       }
-      requestAnimationFrame(drawFrame);
+      canvasFrame = requestAnimationFrame(drawFrame);
+    }
+
+    function startCanvas() {
+      if (canvasFrame === null && canvasVisible && !document.hidden) {
+        canvasFrame = requestAnimationFrame(drawFrame);
+      }
+    }
+    function stopCanvas() {
+      if (canvasFrame !== null) cancelAnimationFrame(canvasFrame);
+      canvasFrame = null;
     }
 
     resizeCanvas();
     seedNodes();
-    drawFrame();
+    startCanvas();
+
+    if ('IntersectionObserver' in window) {
+      var canvasIo = new IntersectionObserver(function (entries) {
+        canvasVisible = entries[0].isIntersecting;
+        if (canvasVisible) startCanvas(); else stopCanvas();
+      }, { threshold: 0.01 });
+      canvasIo.observe(canvas.parentElement);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopCanvas(); else startCanvas();
+    });
 
     window.addEventListener('resize', function () { resizeCanvas(); seedNodes(); });
     canvas.parentElement.addEventListener('mousemove', function (e) {
@@ -275,7 +334,66 @@
     });
   }
 
-  /* 6. Animated counters */
+  /* 6. Three-Body Starship: pointer parallax + Forward Four */
+  var starshipScene = hero;
+  var warpBtn = document.getElementById('warp-btn');
+  var warpStatus = document.getElementById('warp-status');
+  // Keep one control and its keyboard focus order across layouts.
+  var compactFlight = window.matchMedia('(max-width: 900px)');
+  function positionWarp() {
+    document.querySelector(compactFlight.matches ? '.hero-cta' : '.starship-console').appendChild(warpBtn);
+  }
+  positionWarp();
+  compactFlight.addEventListener('change', positionWarp);
+  var warpTimer = null;
+  var shipFrame = null;
+  var shipPointer = { x: 0, y: 0 };
+
+  function resetWarp() {
+    if (hero) hero.classList.remove('is-warp');
+    if (warpBtn) {
+      warpBtn.disabled = false;
+      warpBtn.removeAttribute('aria-busy');
+    }
+    if (warpStatus) warpStatus.textContent = '聚变推进器待机 · 航向已锁定';
+    warpTimer = null;
+  }
+
+  function engageWarp() {
+    if (!warpBtn || warpBtn.disabled) return;
+    clearTimeout(warpTimer);
+    warpBtn.disabled = true;
+    warpBtn.setAttribute('aria-busy', 'true');
+    if (hero && !prefersReduced) hero.classList.add('is-warp');
+    if (warpStatus) {
+      warpStatus.textContent = prefersReduced
+        ? '前进四指令已确认 · 全功率推进（已减少动态效果）'
+        : '前进四 · 聚变推进器全功率运行';
+    }
+    warpTimer = setTimeout(resetWarp, 1600);
+  }
+
+  if (warpBtn) warpBtn.addEventListener('click', engageWarp);
+
+  if (hero && starshipScene && !prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (event) {
+      if (window.innerWidth < 1025 || shipFrame !== null) return;
+      var rect = hero.getBoundingClientRect();
+      shipPointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 24;
+      shipPointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 16;
+      shipFrame = requestAnimationFrame(function () {
+        starshipScene.style.setProperty('--ship-x', shipPointer.x.toFixed(2) + 'px');
+        starshipScene.style.setProperty('--ship-y', shipPointer.y.toFixed(2) + 'px');
+        shipFrame = null;
+      });
+    });
+    hero.addEventListener('pointerleave', function () {
+      starshipScene.style.setProperty('--ship-x', '0px');
+      starshipScene.style.setProperty('--ship-y', '0px');
+    });
+  }
+
+  /* 7. Animated counters */
   document.querySelectorAll('.counter').forEach(function (el) {
     var target = parseFloat(el.getAttribute('data-target') || '0');
     var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
@@ -359,6 +477,7 @@
         node.addEventListener('mouseenter', function () { selectRadar(i); });
         node.addEventListener('click', function () { selectRadar(i); });
       });
+      onKeyboardActivate(dot, function () { selectRadar(i); });
 
       radarSvg.appendChild(label);
       radarSvg.appendChild(dot);
@@ -423,6 +542,7 @@
   mapNodes.forEach(function (n) {
     var key = n.getAttribute('data-stop');
     n.addEventListener('click', function () { activateStop(key); });
+    onKeyboardActivate(n, function () { activateStop(key); });
   });
   mapPills.forEach(function (p) {
     p.addEventListener('click', function () { activateStop(p.getAttribute('data-stop')); });
@@ -570,6 +690,10 @@
         pinnedId = pinnedId === n.id ? null : n.id;
         applyKgHighlight(pinnedId);
       });
+      onKeyboardActivate(g, function () {
+        pinnedId = pinnedId === n.id ? null : n.id;
+        applyKgHighlight(pinnedId);
+      });
 
       kgSvg.appendChild(g);
       nodeEls.push(g);
@@ -600,7 +724,7 @@
     },
     whoami: function () {
       return [
-        { cls: 'term-line-ok', text: '牧江川 (Guardian-III / v2.94) · INTJ' },
+        { cls: 'term-line-ok', text: '牧江川 (Guardian-III / v4.0) · INTJ' },
         { cls: 'term-line-ok', text: '中文系毕业的 IT 工程师 → 数字人文在读博士。' },
         { cls: 'term-line-sys', text: '注：微信名仿照导演赖声川（仄平平声调）所造。' }
       ];
@@ -685,7 +809,7 @@
   }
 
   if (termOut) {
-    appendLine('GUARDIAN-III OS v2.94 booted successfully.', 'term-line-sys');
+    appendLine('GUARDIAN-III OS v4.0 booted successfully.', 'term-line-sys');
     appendLine('欢迎登上「守护者三号」科考船控制台。点击上方按钮或输入 help 开始对话。', 'term-line-ok');
   }
   document.querySelectorAll('.term-chip').forEach(function (chip) {
@@ -816,48 +940,109 @@
     { label: '跳转到：阿斯拉达交互终端', hint: 'Section 03', run: function () { location.hash = '#terminal'; } },
     { label: '跳转到：直球消息生成器', hint: 'Section 04', run: function () { location.hash = '#manual'; activateTab(document.getElementById('tab-builder')); } },
     { label: '跳转到：公众号与微信二维码', hint: 'Section 05', run: function () { location.hash = '#connect'; } },
+    { label: '启动「前进四」星舰推进', hint: 'Forward Four', run: function () { location.hash = '#top'; engageWarp(); } },
     { label: '切换明暗主题（宣纸 / 星舰）', hint: 'Theme', run: toggleTheme },
     { label: '复制加微信备注：「说明书」', hint: 'Copy', run: function () { copyText('说明书').then(function () { showToast('已复制：说明书'); }); } },
     { label: '复制公众号名：「守护者三号」', hint: 'Copy', run: function () { copyText('守护者三号').then(function () { showToast('已复制：守护者三号'); }); } },
     { label: '播放空间航线巡航', hint: 'Action', run: function () { location.hash = '#identity'; if (playBtn && !cruiseTimer) playBtn.click(); } }
   ];
 
+  var cmdFiltered = [];
+  var cmdSelected = 0;
+  var cmdReturnFocus = null;
+
+  function selectCmd(index) {
+    if (!cmdFiltered.length || !cmdList) return;
+    cmdSelected = (index + cmdFiltered.length) % cmdFiltered.length;
+    var items = cmdList.querySelectorAll('.cmd-item');
+    items.forEach(function (item, i) {
+      var selected = i === cmdSelected;
+      item.classList.toggle('is-selected', selected);
+      item.setAttribute('aria-selected', selected ? 'true' : 'false');
+    });
+    var active = items[cmdSelected];
+    if (active) {
+      if (cmdInput) cmdInput.setAttribute('aria-activedescendant', active.id);
+      active.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function runCmdAction(index) {
+    var action = cmdFiltered[index];
+    if (!action) return;
+    closeCmd();
+    action.run();
+  }
+
   function renderCmdList(query) {
     if (!cmdList) return;
     var q = (query || '').trim().toLowerCase();
-    var filtered = cmdActions.filter(function (a) {
+    cmdFiltered = cmdActions.filter(function (a) {
       return !q || a.label.toLowerCase().indexOf(q) >= 0 || a.hint.toLowerCase().indexOf(q) >= 0;
     });
     cmdList.innerHTML = '';
-    filtered.forEach(function (a) {
+    if (!cmdFiltered.length) {
+      var empty = document.createElement('li');
+      empty.className = 'cmd-empty';
+      empty.textContent = '没有匹配指令，试试“图谱”“主题”或“复制”。';
+      cmdList.appendChild(empty);
+      if (cmdInput) cmdInput.removeAttribute('aria-activedescendant');
+      return;
+    }
+    cmdFiltered.forEach(function (a, index) {
       var li = document.createElement('li');
       li.className = 'cmd-item';
+      li.id = 'cmd-option-' + index;
       li.setAttribute('role', 'option');
       li.innerHTML = '<span>' + a.label + '</span><small>' + a.hint + '</small>';
-      li.addEventListener('click', function () {
-        closeCmd();
-        a.run();
-      });
+      li.addEventListener('click', function () { runCmdAction(index); });
+      li.addEventListener('mouseenter', function () { selectCmd(index); });
       cmdList.appendChild(li);
     });
+    selectCmd(0);
   }
 
   function openCmd() {
     if (!cmdBackdrop) return;
+    cmdReturnFocus = document.activeElement;
     cmdBackdrop.hidden = false;
-    if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
+    if (cmdInput) {
+      cmdInput.value = '';
+      cmdInput.setAttribute('aria-expanded', 'true');
+      cmdInput.focus();
+    }
     renderCmdList('');
   }
   function closeCmd() {
-    if (!cmdBackdrop) return;
+    if (!cmdBackdrop || cmdBackdrop.hidden) return;
     cmdBackdrop.hidden = true;
+    if (cmdInput) cmdInput.setAttribute('aria-expanded', 'false');
+    if (cmdReturnFocus && typeof cmdReturnFocus.focus === 'function') cmdReturnFocus.focus();
   }
 
   var cmdOpenBtn = document.getElementById('cmd-open-btn');
   var footerCmdBtn = document.getElementById('footer-cmd-btn');
   if (cmdOpenBtn) cmdOpenBtn.addEventListener('click', openCmd);
   if (footerCmdBtn) footerCmdBtn.addEventListener('click', openCmd);
-  if (cmdInput) cmdInput.addEventListener('input', function () { renderCmdList(cmdInput.value); });
+  if (cmdInput) {
+    cmdInput.setAttribute('role', 'combobox');
+    cmdInput.setAttribute('aria-autocomplete', 'list');
+    cmdInput.setAttribute('aria-controls', 'cmd-list');
+    cmdInput.setAttribute('aria-expanded', 'false');
+    cmdInput.addEventListener('input', function () { renderCmdList(cmdInput.value); });
+    cmdInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectCmd(cmdSelected + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        runCmdAction(cmdSelected);
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        cmdInput.focus();
+      }
+    });
+  }
   if (cmdBackdrop) {
     cmdBackdrop.addEventListener('click', function (e) { if (e.target === cmdBackdrop) closeCmd(); });
   }
